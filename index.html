@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Legal Agents — rediseño (sistema completo, v5)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#09090B; --surface:#131316; --surface2:#18181B; --line:rgba(255,255,255,.08);
+    --fg:#FAFAFA; --muted:#A1A1AA; --muted2:#8A8A93; --accent:#C9A227; --accent2:#E4C15A;
+    --ok:#34D399; --mono:"JetBrains Mono",monospace; --sans:"Plus Jakarta Sans",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans)}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  .mono{font-family:var(--mono)}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .grid-bg{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px}
+  .btn{display:inline-flex;align-items:center;gap:9px;border-radius:10px;padding:13px 22px;font-size:14.5px;font-weight:600;border:1px solid transparent;cursor:pointer}
+  .btn.p{background:var(--accent);color:#1a1503}
+  .btn.o{background:transparent;color:var(--fg);border-color:var(--line)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;position:relative}
+  .card::before{content:"";position:absolute;inset:0;border-radius:16px;padding:1px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  section{padding:88px 0}.b-rule{border-top:1px solid var(--line)}
+  h1{font-size:56px;line-height:1.04;letter-spacing:-.03em;font-weight:800;margin:18px 0 0}
+  h1 .a{color:var(--accent)}
+  h2{font-size:38px;line-height:1.1;letter-spacing:-.025em;font-weight:800;margin:14px 0 0;max-width:24ch}
+  .lead{color:var(--muted);font-size:16px;line-height:1.6;max-width:60ch;margin-top:14px}
+
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:rgba(9,9,11,.78);backdrop-filter:blur(10px)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:13px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em}
+  .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent2),var(--accent));display:grid;place-items:center}
+  nav.menu{display:flex;gap:24px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .nav .r{display:flex;gap:10px;align-items:center;font-size:14px}
+
+  .hero{position:relative;overflow:hidden}
+  .hero .glow{position:absolute;top:-220px;left:50%;transform:translateX(-50%);width:900px;height:520px;background:radial-gradient(closest-side,rgba(201,162,39,.16),transparent 70%)}
+  .hero .in{display:grid;grid-template-columns:1.02fr .98fr;gap:46px;align-items:center;padding:70px 0 84px}
+  .sub{margin-top:20px;color:var(--muted);font-size:17.5px;line-height:1.6;max-width:46ch}
+  .ctas{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+  .trust{margin-top:26px;display:flex;gap:20px;font-family:var(--mono);font-size:11.5px;color:var(--muted2)}
+
+  .app{background:var(--surface2);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+  .app .bar{display:flex;align-items:center;gap:7px;padding:10px 13px;border-bottom:1px solid var(--line);background:#101013}
+  .d{width:10px;height:10px;border-radius:50%;background:#2b2b30}
+  .app .bar .u{margin-left:10px;font-family:var(--mono);font-size:11px;color:var(--muted2)}
+  .app .body{display:grid;grid-template-columns:150px 1fr;min-height:320px}
+  .side{border-right:1px solid var(--line);padding:12px 9px;font-family:var(--mono);font-size:11.5px;color:var(--muted2)}
+  .side div{padding:8px 10px;border-radius:7px;margin-bottom:2px}
+  .side .on{background:rgba(201,162,39,.12);color:var(--accent2);border:1px solid rgba(201,162,39,.3)}
+  .main{padding:15px 16px}
+  .ft{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2)}
+  .row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #1c1c20;font-size:13px;color:#d4d4d8}
+  .row:last-child{border:0}
+  .pill{font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .pill.ok{color:var(--ok);border-color:rgba(52,211,153,.35)}
+  .vb{margin-top:12px;border:1px solid var(--line);border-radius:11px;padding:12px;background:#101013}
+  .vb .h{display:flex;align-items:baseline;gap:8px}.vb b{font-size:26px;font-weight:800}.vb .h span{font-family:var(--mono);font-size:11px;color:var(--muted2)}
+  .meter{margin-top:9px;height:6px;border-radius:999px;background:#1c1c20;overflow:hidden}.meter i{display:block;height:100%;width:68%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+
+  /* BENTO */
+  .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:44px}
+  .cell{padding:24px}
+  .cell h3{font-size:19px;font-weight:700;margin:14px 0 6px}
+  .cell p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+  .c7{grid-column:span 7}.c5{grid-column:span 5}.c4{grid-column:span 4}.c8{grid-column:span 8}
+  .big{font-size:44px;font-weight:800;letter-spacing:-.03em}.big small{font-family:var(--mono);font-size:12px;color:var(--muted2);font-weight:400}
+  .kv{display:flex;gap:26px;margin-top:16px;flex-wrap:wrap}.kv div{font-family:var(--mono);font-size:11px;color:var(--muted2)}.kv b{display:block;font-family:var(--sans);font-size:24px;font-weight:800;color:var(--fg);margin-bottom:2px}
+  .code{font-family:var(--mono);font-size:12.5px;line-height:1.7;background:#0c0c0e;border:1px solid var(--line);border-radius:11px;padding:16px}
+  .code .k{color:#c084fc}.code .s{color:#86efac}.code .c{color:#71717a}.code .g{color:var(--accent2)}
+  .logos{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:18px;opacity:.85}.logos img{height:24px;filter:grayscale(1) brightness(1.6)}
+  .avatars{display:flex;margin-top:18px;align-items:center}.avatars img{width:42px;height:42px;border-radius:50%;border:2px solid var(--surface);margin-left:-12px;background:#27272a}.avatars img:first-child{margin-left:0}.avatars span{margin-left:12px;font-family:var(--mono);font-size:11px;color:var(--muted2)}
+  .empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}.empty img{width:70px;opacity:.9}.empty b{font-size:15px}.empty span{font-family:var(--mono);font-size:11px;color:var(--muted2)}
+
+  /* TIMELINE (proceso) */
+  .split{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start;margin-top:8px}
+  .sticky{position:sticky;top:100px}
+  .tl{border-left:1px solid var(--line)}
+  .tl .it{position:relative;padding:0 0 30px 34px}
+  .tl .it:last-child{padding-bottom:0}
+  .tl .it::before{content:"";position:absolute;left:-5px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(201,162,39,.14)}
+  .tl .it .n{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.1em}
+  .tl .it h4{margin:4px 0 6px;font-size:17px}
+  .tl .it p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+
+  /* DOC PREVIEW (plantillas) */
+  .dvd{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center;margin-top:8px}
+  .paper{background:#F7F5EF;color:#1c1c1c;border-radius:14px;padding:26px 26px 30px;box-shadow:0 30px 70px rgba(0,0,0,.5);transform:rotate(-1.2deg);position:relative}
+  .paper .stamp{position:absolute;top:18px;right:18px;border:2px solid #b91c1c;color:#b91c1c;font-family:var(--mono);font-size:10px;padding:3px 8px;border-radius:6px;transform:rotate(6deg)}
+  .paper h4{margin:0 0 4px;font-size:15px}.paper .hint{font-family:var(--mono);font-size:10.5px;color:#666}
+  .paper .ln{height:8px;border-radius:4px;background:#e2ded2;margin-top:11px}
+  .paper .ln.s{width:70%}.paper .ln.m{width:88%}.paper .ln.x{width:52%}
+  .tpllist{border-top:1px solid var(--line)}
+  .tplrow{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .tplrow img{opacity:.9}.tplrow b{font-size:15.5px;font-weight:700}.tplrow span{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted2)}
+
+  /* STAT BAND (confianza) */
+  .statband{background:#0c0c0e;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px}
+  .stat{padding:26px 30px;border-left:1px solid var(--line)}.stat:first-child{border-left:0;padding-left:0}
+  .stat b{display:block;font-size:40px;font-weight:800;letter-spacing:-.03em}.stat b em{font-style:normal;color:var(--accent)}
+  .stat span{display:block;margin-top:8px;font-family:var(--mono);font-size:11.5px;color:var(--muted2);line-height:1.6}
+  .claims{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;margin-top:8px}
+  .claim{padding:16px 0;border-top:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+  .claim .ck{color:var(--ok);font-family:var(--mono)}
+  .claim b{font-size:14.5px;font-weight:700}.claim p{margin:3px 0 0;color:var(--muted);font-size:13.5px;line-height:1.5}
+
+  /* NUMBERED COLS (para quién) */
+  .numcols{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line)}
+  .nc{padding:28px 30px 28px 0;border-right:1px solid var(--line)}.nc:last-child{border-right:0}.nc:nth-child(2){padding-left:30px}.nc:nth-child(3){padding-left:30px}
+  .nc .n{font-family:var(--mono);font-size:12px;color:var(--accent)}
+  .nc h3{margin:12px 0 8px;font-size:19px}.nc p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+
+  /* ACCORDION (faq) */
+  .acc{margin-top:40px;border-top:1px solid var(--line)}
+  .acc .a{border-bottom:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:1.1fr 2fr auto;gap:24px;align-items:start}
+  .acc .a h4{margin:0;font-size:17px;font-weight:700}
+  .acc .a p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+  .acc .a .pm{font-family:var(--mono);color:var(--muted2);font-size:18px;line-height:1}
+
+  .dark2{background:#0c0c0e}
+  footer{border-top:1px solid var(--line);padding:30px 0;font-family:var(--mono);font-size:11.5px;color:var(--muted2);display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<header><div class="wrap nav">
+  <div class="brand"><span class="mark"><img src="https://api.iconify.design/lucide/landmark.svg?color=%231a1503&height=16"></span>Legal&nbsp;Agents</div>
+  <nav class="menu"><a>producto</a><a>proceso</a><a>plantillas</a><a>seguridad</a><a>precios</a></nav>
+  <div class="r"><a class="mono" style="font-size:12.5px;color:var(--muted)">Acceder</a><a class="btn p" style="padding:9px 16px">Registrar despacho</a></div>
+</div></header>
+
+<section class="hero grid-bg">
+  <div class="glow"></div>
+  <div class="wrap in">
+    <div>
+      <span class="eyebrow">// software legal con IA · ES · UK · IT</span>
+      <h1>El expediente completo, en un solo sitio. <span class="a">Y la IA que lo lee contigo.</span></h1>
+      <p class="sub">Documentos, cronología, clientes y análisis en un único expediente por asunto. La IA cita la ley por artículo y te dice si el caso merece litigarse — antes de que lo diga el juez.</p>
+      <div class="ctas"><button class="btn p">Registrar mi despacho →</button><button class="btn o">Ver la demo Vía B</button></div>
+      <div class="trust"><span>datos en la UE</span><span>sin entrenar con tus casos</span><span>aislamiento por diseño</span></div>
+    </div>
+    <div class="app">
+      <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="u">app.legal-agents.eu/expediente/2026-0417</span></div>
+      <div class="body">
+        <div class="side"><div class="on">expediente</div><div>documentos</div><div>cronología</div><div>análisis_via_b</div><div>mensajes</div><div>portal_cliente</div></div>
+        <div class="main">
+          <div class="ft">documentos del asunto</div>
+          <div class="row"><span>Demanda — borrador.docx</span><span class="pill ok">indexado</span></div>
+          <div class="row"><span>Póliza_seguro.pdf</span><span class="pill ok">indexado</span></div>
+          <div class="row"><span>burofax_reclamacion.txt</span><span class="pill">borrador IA</span></div>
+          <div class="vb"><div class="h"><b>68</b><span>/100 · viabilidad Vía B</span></div><div class="meter"><i></i></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENTO -->
+<section class="b-rule"><div class="wrap">
+  <span class="eyebrow">// qué hay dentro</span>
+  <h2>Un solo sitio. Nada fuera del expediente.</h2>
+  <div class="bento">
+    <div class="card cell c7">
+      <div class="ft">expediente único</div><h3>Todo el asunto, con su cronología</h3>
+      <p>Documentos, partes, mensajes y hitos en el mismo sitio, versionados con fecha y autor.</p>
+      <div class="app" style="margin-top:16px"><div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="u">cronología</span></div>
+        <div class="main" style="padding:12px 14px">
+          <div class="row"><span>2026-02-14 · Burofax enviado</span><span class="pill">L. Merino</span></div>
+          <div class="row"><span>2026-03-02 · Contestación recibida</span><span class="pill">J. Ruiz</span></div>
+          <div class="row"><span>2026-04-17 · Informe Vía B</span><span class="pill ok">IA</span></div>
+        </div></div>
+    </div>
+    <div class="card cell c5">
+      <div class="ft">cartera del socio</div><div class="big" style="margin-top:8px">68<small> /100 vía B media</small></div>
+      <div class="kv"><div><b>23</b>asuntos activos</div><div><b>4</b>plazos esta semana</div></div>
+      <img alt="chart" style="width:100%;margin-top:16px;border-radius:10px" src="https://quickchart.io/chart?w=520&h=180&bkg=%23131316&c=%7B%22type%22%3A%22line%22%2C%22data%22%3A%7B%22labels%22%3A%5B%22Ene%22%2C%22Feb%22%2C%22Mar%22%2C%22Abr%22%2C%22May%22%5D%2C%22datasets%22%3A%5B%7B%22data%22%3A%5B54%2C61%2C58%2C66%2C68%5D%2C%22borderColor%22%3A%22%23C9A227%22%2C%22backgroundColor%22%3A%22rgba(201%2C162%2C39%2C.15)%22%2C%22fill%22%3Atrue%2C%22tension%22%3A0.35%7D%5D%7D%2C%22options%22%3A%7B%22legend%22%3A%7B%22display%22%3Afalse%7D%2C%22scales%22%3A%7B%22x%22%3A%7B%22ticks%22%3A%7B%22color%22%3A%22%238A8A93%22%7D%2C%22grid%22%3A%7B%22display%22%3Afalse%7D%7D%2C%22y%22%3A%7B%22ticks%22%3A%7B%22color%22%3A%22%238A8A93%22%7D%2C%22grid%22%3A%7B%22color%22%3A%22rgba(255%2C255%2C255%2C.06)%22%7D%7D%7D%7D%7D">
+    </div>
+    <div class="card cell c5">
+      <div class="ft">consulta con cita</div><h3>La IA responde citando artículo</h3>
+      <div class="code" style="margin-top:12px">
+<span class="c">// expediente 2026-0417 · arrendamientos</span><br><span class="g">pregunta:</span> ¿procede la reclamación?<br><span class="g">respuesta:</span> Sí, con reservas.<br>&nbsp;&nbsp;<span class="k">Art. 1964</span> CC · prescripción<br>&nbsp;&nbsp;<span class="k">Art. 1101</span> CC · indemnización<br><span class="s">→ pasos: burofax, luego monitorio</span>
+      </div>
+    </div>
+    <div class="card cell c7">
+      <div class="ft">integra / equipo</div><h3>Se integra con lo que ya usas</h3>
+      <p>Correo, almacenamiento y firma. Tu equipo, cada uno con su cuenta y su rol.</p>
+      <div class="logos">
+        <img src="https://api.iconify.design/simple-icons/postgresql.svg?color=%23ffffff">
+        <img src="https://api.iconify.design/simple-icons/docker.svg?color=%23ffffff">
+        <img src="https://api.iconify.design/simple-icons/linux.svg?color=%23ffffff">
+        <img src="https://api.iconify.design/simple-icons/github.svg?color=%23ffffff">
+        <img src="https://api.iconify.design/simple-icons/nextcloud.svg?color=%23ffffff">
+      </div>
+      <div class="avatars">
+        <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Ana&backgroundColor=3f3f46">
+        <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Javier&backgroundColor=52525b">
+        <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Marta&backgroundColor=3f3f46">
+        <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Hugo&backgroundColor=52525b">
+        <span>admin · abogado · paralegal</span>
+      </div>
+    </div>
+    <div class="card cell c4 empty">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGZpbGw9ImN1cnJlbnRDb2xvciIgZD0iTTYgMmEyIDIgMCAwIDAtMiAydjE2YTIgMiAwIDAgMCAyIDJoMTJhMiAyIDAgMCAwIDItMlY4bC02LTZ6bTAgMmg3djVoNXYxMUg2em0yIDh2Mmg4di0yem0wIDR2Mmg1di0yeiIvPjwvc3ZnPg==" style="filter:invert(1) brightness(1.4)">
+      <b>Sin asuntos todavía</b><span>// empty_state · kit UX</span>
+    </div>
+    <div class="card cell c8">
+      <div class="ft">seguridad y cumplimiento</div><h3>Datos en la UE. Sin entrenar con tus casos.</h3>
+      <div class="kv"><div><b>UE</b>servidor propio · RGPD</div><div><b>RLS</b>aislamiento por base de datos</div><div><b>AUDIT</b>rastro de cada acción</div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- PROCESO: timeline -->
+<section class="b-rule"><div class="wrap">
+  <div class="split">
+    <div class="sticky">
+      <span class="eyebrow">// el proceso</span>
+      <h2>Del alta del despacho al entregable, sin saltos.</h2>
+      <p class="lead">Seis pasos, un mismo expediente. La IA ordena y propone; tú revisas y firmas.</p>
+    </div>
+    <div class="tl">
+      <div class="it"><div class="n">01</div><h4>Alta del despacho</h4><p>Cuenta, despacho y país — el país fija la jurisdicción y con ella la ley que se cita. Después invitas al equipo con rol.</p></div>
+      <div class="it"><div class="n">02</div><h4>Entrada del asunto</h4><p>Abres el expediente con su referencia, o dejas que el onboarding lea tu web y proponga la cartera.</p></div>
+      <div class="it"><div class="n">03</div><h4>Ingesta documental</h4><p>Arrastras escritos, pólizas y burofaxes: archivados por carpetas e indexados por contenido.</p></div>
+      <div class="it"><div class="n">04</div><h4>Análisis del caso</h4><p>Resumen operativo, riesgos con su razonamiento y la cronología de hitos del asunto.</p></div>
+      <div class="it"><div class="n">05</div><h4>Paquete Vía B</h4><p>Viabilidad con banda, base rates y auditoría de daños. Si el valor no cubre litigar, lo dice.</p></div>
+      <div class="it"><div class="n">06</div><h4>Entregables y portal</h4><p>Generas el burofax, la demanda borrador o el informe, y el cliente lo sigue en su portal.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- PLANTILLAS: doc preview + lista -->
+<section class="dark2 b-rule"><div class="wrap">
+  <span class="eyebrow">// plantillas legales · 6 modelos</span>
+  <h2>Documentos que salen con los datos del caso ya puestos.</h2>
+  <div class="dvd">
+    <div class="paper">
+      <div class="stamp">BORRADOR · IA</div>
+      <h4>Burofax de reclamación</h4>
+      <div class="hint">expediente 2026-0417 · cuantía 4.820 €</div>
+      <div class="ln m"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln x"></div>
+      <div class="hint" style="margin-top:16px">firma: ______________ · fecha: 02/12/2026</div>
+    </div>
+    <div class="tpllist">
+      <div class="tplrow"><img src="https://api.iconify.design/lucide/file-text.svg?color=%23C9A227&height=16"><b>Burofax de reclamación</b><span>PDF · firma</span></div>
+      <div class="tplrow"><img src="https://api.iconify.design/lucide/gavel.svg?color=%23C9A227&height=16"><b>Demanda y escritos borrador</b><span>PDF / Word</span></div>
+      <div class="tplrow"><img src="https://api.iconify.design/lucide/gauge.svg?color=%23C9A227&height=16"><b>Informe de viabilidad (Vía B)</b><span>scorecard</span></div>
+      <div class="tplrow"><img src="https://api.iconify.design/lucide/scale.svg?color=%23C9A227&height=16"><b>Consulta jurídica con cita</b><span>ES · UK · IT</span></div>
+      <div class="tplrow"><img src="https://api.iconify.design/lucide/clock.svg?color=%23C9A227&height=16"><b>Cronología procesal</b><span>timeline</span></div>
+      <div class="tplrow"><img src="https://api.iconify.design/lucide/briefcase.svg?color=%23C9A227&height=16"><b>Cartera del socio</b><span>dirección</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- CONFIANZA: stat band -->
+<section class="statband"><div class="wrap" style="padding-top:80px;padding-bottom:80px">
+  <span class="eyebrow">// confianza</span>
+  <h2>Tus casos no entrenan modelos. Y no salen de la UE.</h2>
+  <div class="stats">
+    <div class="stat"><b><em>UE</em></b><span>servidor propio — base de datos, ficheros y copias dentro de la Unión Europea (RGPD)</span></div>
+    <div class="stat"><b>RLS</b><span>aislamiento por diseño: las reglas viven en la base de datos, no en la pantalla</span></div>
+    <div class="stat"><b>100%</b><span>acciones en registro de auditoría — quién, qué y cuándo</span></div>
+  </div>
+  <div class="claims">
+    <div class="claim"><span class="ck">✓</span><div><b>Sin entrenar con tus casos</b><p>Tu material es tuyo y se exporta cuando quieras.</p></div></div>
+    <div class="claim"><span class="ck">✓</span><div><b>Modelos declarados</b><p>Por defecto un modelo europeo; también local en tu infraestructura.</p></div></div>
+    <div class="claim"><span class="ck">✓</span><div><b>Transparencia de IA</b><p>Los textos de IA se identifican y pasan por tu revisión. Sin firma, no salen.</p></div></div>
+    <div class="claim"><span class="ck">✓</span><div><b>Rastro de todo</b><p>Quién creó el expediente, quién cambió el estado, qué se le pidió a la IA.</p></div></div>
+  </div>
+</div></section>
+
+<!-- PARA QUIÉN: columnas numeradas -->
+<section class="b-rule"><div class="wrap">
+  <span class="eyebrow">// para quién</span>
+  <h2>Pensado para quien lleva la cartera entera.</h2>
+  <div class="numcols">
+    <div class="nc"><div class="n">01</div><h3>Despachos pequeños y medianos</h3><p>Uno, cinco o veinte abogados: quien lleva la cartera entera necesita el caso entero, no fragmentos.</p></div>
+    <div class="nc"><div class="n">02</div><h3>Departamentos legales</h3><p>Reclamaciones recurrentes y proveedores: criterio homogéneo y trazabilidad de cada decisión.</p></div>
+    <div class="nc"><div class="n">03</div><h3>Clientes del despacho</h3><p>Portal propio con sus expedientes, documentación y mensajes, sin instalar nada.</p></div>
+  </div>
+</div></section>
+
+<!-- FAQ: acordeón -->
+<section class="dark2 b-rule"><div class="wrap">
+  <span class="eyebrow">// preguntas</span>
+  <h2>Lo que preguntan antes de empezar.</h2>
+  <div class="acc">
+    <div class="a"><h4>¿Esto sustituye al abogado?</h4><p>No. La IA ordena el expediente, redacta borradores y da un número con su razonamiento. El criterio jurídico y la firma siguen siendo tuyos.</p><div class="pm">+</div></div>
+    <div class="a"><h4>¿Qué pasa con mis documentos?</h4><p>Se quedan en el expediente del despacho, en un servidor europeo, y solo los ve quien tiene permiso. No se usan para entrenar modelos.</p><div class="pm">+</div></div>
+    <div class="a"><h4>¿Puedo usar mi propio modelo de IA?</h4><p>Sí. Por defecto trabaja con un modelo europeo ya integrado; se puede operar con un modelo local en tu infraestructura.</p><div class="pm">+</div></div>
+    <div class="a"><h4>¿En qué jurisdicciones funciona?</h4><p>Hoy España, Reino Unido e Italia: el país del despacho fija la legislación que la IA cita por artículo.</p><div class="pm">+</div></div>
+  </div>
+</div></section>
+
+<!-- CTA -->
+<section class="b-rule"><div class="wrap" style="text-align:center">
+  <span class="eyebrow">// empieza</span>
+  <h2 style="margin:14px auto 0">La forma rápida de entenderlo es la demo: un paquete Vía B y una cartera de ejemplo.</h2>
+  <div class="ctas" style="justify-content:center;margin-top:28px"><button class="btn p">Registrar mi despacho</button><button class="btn o">Ver la demo Vía B</button></div>
+  <footer style="margin-top:56px"><span>© 2026 Legal Agents · datos alojados en la UE</span><span>aviso legal · privacidad · seguridad</span></footer>
+</div></section>
+
+</body>
+</html>
